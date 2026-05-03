@@ -1,0 +1,69 @@
+<section class="appoitment section">
+  <div class="container mx-auto">
+    <h2 class="h3 mb-5 xl:mb-[50px] mt-8 text-center">Información sobre tu cita</h2>
+    <form (ngSubmit)="onSubmit()" class="flex flex-col gap-y-5">
+      <div class="m-2 flex flex-col sm:flex-row gap-5">
+        <div class="select relative flex items-center w-full">
+          <select class="appearance-none outline-none h-full w-full bg-transparent px-4 border-2" id="especialidad" (change)="onEspecialidadChange($event)">
+            <option value="">Selecciona una especialidad</option>
+            <option *ngFor="let especialidad of especialidades" [value]="especialidad.id">{{ especialidad.nombreEspecialidad }}</option>
+          </select>
+        </div>
+        <div class="select relative flex items-center w-full">
+          <select class="appearance-none outline-none h-full w-full bg-transparent px-4 border-2" id="medico" [(ngModel)]="cita.medico_id" name="medico" (change)="onMedicoChange()" [disabled]="!cita.especialidad_id || cita.especialidad_id === 0">
+            <option value="">Selecciona un médico</option>
+            <option *ngFor="let medico of medicosFiltrados" [value]="medico.idMedico">{{ medico.nombreMedico }}</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="m-2 flex flex-col">
+        <div class="select relative flex items-center w-full">
+          <mat-form-field class="w-full">
+            <mat-label>Selecciona una fecha</mat-label>
+            <input 
+              matInput 
+              [matDatepicker]="picker" 
+              [(ngModel)]="cita.fecha" 
+              name="fecha" 
+              [min]="fechaMinima" 
+              [max]="fechaMaxima"
+              [matDatepickerFilter]="fechaFilter"
+              (dateChange)="onFechaChange()"
+              [disabled]="!cita.medico_id || cita.medico_id === 0"
+              class="custom-input">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
+        
+        <!-- Selector de horas -->
+        <div class="select relative flex items-center w-full mt-2" *ngIf="cita.fecha && cita.medico_id && cita.medico_id !== 0">
+          <select 
+            class="appearance-none outline-none h-full w-full bg-transparent px-4 border-2 hora-select" 
+            id="hora" 
+            [(ngModel)]="cita.hora" 
+            name="hora">
+            <option value="">Selecciona una hora</option>
+            <option *ngFor="let hora of horasDisponibles" [value]="hora">{{ hora }}</option>
+          </select>
+        </div>
+        
+        <!-- Mensajes -->
+        <div *ngIf="cita.especialidad_id && (!cita.medico_id || cita.medico_id === 0) && medicosFiltrados.length > 0" class="text-blue-500 text-center mt-2 p-2 bg-blue-100 rounded">
+          ℹ️ Primero selecciona un médico
+        </div>
+        
+        <div *ngIf="cita.fecha && cita.medico_id && cita.medico_id !== 0 && horasDisponibles.length === 0" class="text-red-500 text-center mt-2 p-2 bg-red-100 rounded">
+          ⚠️ No hay horas disponibles para esta fecha
+        </div>
+      </div>
+      
+      <button class="m-2 btn btn-lg self-start text-sm p-7 mx-auto"
+        [disabled]="!isFormValid()" 
+        [ngClass]="{'btn-accent': isFormValid(), 'btn-disabled': !isFormValid()}">
+        Reservar Cita
+      </button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,94 @@
+<section class="bg-gray-50 min-h-screen flex items-center justify-center">
+  <div class="bg-gray-100 flex rounded-2xl shadow-lg max-w-3xl p-5 items-center">
+    <div class="px-8 md:px-16">
+      <h2 class="font-bold text-2xl text-[#1cbccf]">Registro Usuario</h2>
+
+      <form [formGroup]="signupForm" class="flex flex-col gap-4" (ngSubmit)="handleSubmit()">
+
+        <!-- ✅ NUEVO: Nombre Completo -->
+        <input class="p-2 mt-8 rounded-xl border" type="text" formControlName="nombreCompleto"
+          placeholder="Nombre Completo" required>
+        <mat-error
+          *ngIf="signupForm.get('nombreCompleto')?.touched && signupForm.get('nombreCompleto')?.hasError('required')">
+          <span class="text-red-600">Nombre completo es obligatorio</span>
+        </mat-error>
+
+        <!-- Nombre de Usuario -->
+        <input class="p-2 rounded-xl border" type="text" formControlName="nombre" placeholder="Nombre de Usuario"
+          required>
+        <mat-error *ngIf="signupForm.get('nombre')?.touched && signupForm.get('nombre')?.hasError('required')">
+          <span class="text-red-600">Nombre de usuario es obligatorio</span>
+        </mat-error>
+        <mat-error *ngIf="signupForm.get('nombre')?.touched && signupForm.get('nombre')?.hasError('pattern')">
+          <span class="text-red-600">El nombre no puede llevar espacios, mayúsculas, números y máximo 16
+            caracteres</span>
+        </mat-error>
+
+        <!-- Email -->
+        <input class="p-2 rounded-xl border" type="email" formControlName="email" placeholder="Email" required>
+        <mat-error *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.hasError('required')">
+          <span class="text-red-600">Email Obligatorio</span>
+        </mat-error>
+        <mat-error *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.hasError('pattern')">
+          <span class="text-red-600">El campo debe ser de tipo email</span>
+        </mat-error>
+
+        <!-- Teléfono -->
+        <input class="p-2 rounded-xl border" type="text" formControlName="telefono" placeholder="Teléfono" required>
+        <mat-error *ngIf="signupForm.get('telefono')?.touched && signupForm.get('telefono')?.hasError('required')">
+          <span class="text-red-600">Teléfono Obligatorio</span>
+        </mat-error>
+        <mat-error *ngIf="signupForm.get('telefono')?.touched && signupForm.get('telefono')?.hasError('pattern')">
+          <span class="text-red-600">El teléfono debe contener 9 números</span>
+        </mat-error>
+
+        <!-- ✅ Fecha de Nacimiento -->
+        <input class="p-2 rounded-xl border" type="date" formControlName="fechaNacimiento"
+          [max]="fechaMaximaNacimiento | date:'yyyy-MM-dd'" [min]="fechaMinimaNacimiento | date:'yyyy-MM-dd'" required>
+        <mat-error
+          *ngIf="signupForm.get('fechaNacimiento')?.touched && signupForm.get('fechaNacimiento')?.hasError('required')">
+          <span class="text-red-600">Fecha de nacimiento es obligatoria</span>
+        </mat-error>
+
+        <!-- Contraseña -->
+        <div class="relative">
+          <input class="p-2 w-full rounded-xl border" [type]="showPassword ? 'text' : 'password'"
+            formControlName="password" placeholder="Contraseña" required>
+          <mat-error *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.hasError('required')">
+            <span class="text-red-600">Contraseña Obligatoria</span>
+          </mat-error>
+          <mat-error *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.hasError('minlength')">
+            <span class="text-red-600">La contraseña debe tener al menos 6 caracteres</span>
+          </mat-error>
+        </div>
+
+        <!-- Confirmar Contraseña -->
+        <div class="relative">
+          <input class="p-2 w-full rounded-xl border" [type]="showPassword ? 'text' : 'password'"
+            formControlName="confirmPassword" placeholder="Confirmar Contraseña" required>
+        </div>
+
+        <mat-error *ngIf="signupForm.get('confirmPassword')?.invalid && signupForm.get('confirmPassword')?.touched">
+          <span class="text-red-600">Las contraseñas no coinciden</span>
+        </mat-error>
+        <div class="flex items-center p-2">
+          <input type="checkbox" id="showPassword" (change)="togglePasswordVisibility()" class="mr-2">
+          <label for="showPassword" class="text-sm text-gray-600">Mostrar contraseñas</label>
+        </div>
+
+        <button type="submit" [disabled]="!signupForm.valid"
+          style="background-color: #1cbccf; color: white; border-radius: 0.5rem; padding: 0.5rem 1rem; cursor: pointer;"
+          class="hover:scale-105 duration-300">
+          Registrarse
+        </button>
+      </form>
+
+      <div class="mt-3 text-xs flex justify-between items-center text-[#1cbccf]">
+        <p>¿Ya tienes una cuenta?</p>
+        <a routerLink="/login" class="py-2 px-5 ml-2 bg-white border rounded-xl">
+          Iniciar Sesión
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
